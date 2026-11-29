@@ -1,0 +1,7 @@
+[
+  { "name": "Usuaria Login 1", "email": "login1@teste.k6.io", "password": "Senha123!" },
+  { "name": "Usuaria Login 2", "email": "login2@teste.k6.io", "password": "Senha123!" },
+  { "name": "Usuaria Login 3", "email": "login3@teste.k6.io", "password": "Senha123!" },
+  { "name": "Usuaria Login 4", "email": "login4@teste.k6.io", "password": "Senha123!" },
+  { "name": "Usuaria Login 5", "email": "login5@teste.k6.io", "password": "Senha123!" }
+]
