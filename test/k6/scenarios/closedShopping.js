@@ -62,17 +62,15 @@ export function shoppingJourney(setupData) {
     return;
   }
 
-  const cartStart = Date.now();
   const cartRes = addToCart(token, productId, 1);
-  cartAddDuration.add(Date.now() - cartStart);
+  cartAddDuration.add(cartRes.timings.duration);
   check(cartRes, {
     'carrinho: status 201': (r) => r.status === 201,
   });
   thinkTime();
 
-  const checkoutStart = Date.now();
   const orderRes = checkout(token);
-  checkoutDuration.add(Date.now() - checkoutStart);
+  checkoutDuration.add(orderRes.timings.duration);
   check(orderRes, {
     'pedido: status 201': (r) => r.status === 201,
     'pedido: total maior que zero': (r) => r.status !== 201 || r.json('total') > 0,

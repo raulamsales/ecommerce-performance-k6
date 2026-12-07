@@ -1,0 +1,128 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: test/k6/main.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+
+     scenarios: (100.00%) 3 scenarios, 165 max VUs, 1m15s max duration (incl. graceful stop):
+              * catalogo_modelo_aberto: Up to 75.00 iterations/s for 45s over 3 stages (maxVUs: 30-150, exec: catalog, gracefulStop: 30s)
+              * compra_modelo_fechado: Up to 10 looping VUs for 40s over 3 stages (gracefulRampDown: 30s, exec: shopping, gracefulStop: 30s)
+              * login_massa_dados_fechado: Up to 5 looping VUs for 40s over 3 stages (gracefulRampDown: 30s, exec: loginBrowse, gracefulStop: 30s)
+
+  █ THRESHOLDS 
+
+    checkout_duration
+    ✓ 'avg<400' avg=57.83ms
+
+    http_req_duration
+    ✗ 'avg<400' avg=950.55ms
+
+      {name:add_to_cart}
+      ✓ 'avg<400' avg=767.13µs
+
+      {name:auth_login}
+      ✓ 'avg<400' avg=14.7ms
+
+      {name:checkout}
+      ✓ 'avg<400' avg=57.83ms
+
+      {name:list_orders}
+      ✓ 'avg<400' avg=57.93ms
+
+      {name:list_products}
+      ✗ 'avg<400' avg=825.71ms
+
+      {name:search_products}
+      ✗ 'avg<400' avg=1.26s
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=1.94%
+
+      {name:add_to_cart}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:auth_login}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:checkout}
+      ✗ 'rate<0.01' rate=85.29%
+
+      {name:list_orders}
+      ✗ 'rate<0.01' rate=37.50%
+
+      {name:list_products}
+      ✓ 'rate<0.01' rate=0.00%
+
+      {name:search_products}
+      ✓ 'rate<0.01' rate=0.00%
+
+    login_success_rate
+    ✓ 'rate>0.99' rate=100.00%
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4916   103.698102/s
+    checks_succeeded...: 71.11% 3496 out of 4916
+    checks_failed......: 28.88% 1420 out of 4916
+
+    ✓ catalogo produtos: status 200
+    ✗ catalogo produtos: abaixo de 400ms
+      ↳  39% — ✓ 452 / ✗ 679
+    ✓ catalogo busca: status 200
+    ✗ catalogo busca: abaixo de 400ms
+      ↳  38% — ✓ 434 / ✗ 697
+    ✓ cadastro: status 201
+    ✓ login (massa de dados): status 200
+    ✓ login (massa de dados): token presente
+    ✓ login: status 200
+    ✓ login: token presente
+    ✗ pedidos do usuario: status 200
+      ↳  62% — ✓ 25 / ✗ 15
+    ✓ produtos: status 200
+    ✓ produtos: lista nao vazia
+    ✓ carrinho: status 201
+    ✗ pedido: status 201
+      ↳  14% — ✓ 5 / ✗ 29
+    ✓ pedido: total maior que zero
+
+    CUSTOM
+    cart_add_duration..............: avg=767.13µs min=503.1µs  med=702.5µs  max=2.12ms  p(90)=1.07ms  p(95)=1.15ms 
+    checkout_duration..............: avg=57.83ms  min=50.67ms  med=58.49ms  max=66.19ms p(90)=64.54ms p(95)=65.47ms
+    degraded_catalog_responses.....: 1376    29.025343/s
+    login_success_rate.............: 100.00% 74 out of 74
+
+    HTTP
+    http_req_duration..............: avg=950.55ms min=0s       med=802.77ms max=2.52s   p(90)=2.01s   p(95)=2.5s   
+      { expected_response:true }...: avg=968.37ms min=503.1µs  med=803.6ms  max=2.52s   p(90)=2.01s   p(95)=2.5s   
+      { name:add_to_cart }.........: avg=767.13µs min=503.1µs  med=702.5µs  max=2.12ms  p(90)=1.07ms  p(95)=1.15ms 
+      { name:auth_login }..........: avg=14.7ms   min=12.21ms  med=14.02ms  max=27.3ms  p(90)=15.21ms p(95)=20.28ms
+      { name:checkout }............: avg=57.83ms  min=50.67ms  med=58.49ms  max=66.19ms p(90)=64.54ms p(95)=65.47ms
+      { name:list_orders }.........: avg=57.93ms  min=49.98ms  med=57.34ms  max=72.79ms p(90)=63.9ms  p(95)=65.42ms
+      { name:list_products }.......: avg=825.71ms min=50.07ms  med=802.37ms max=2.52s   p(90)=2.5s    p(95)=2.5s   
+      { name:search_products }.....: avg=1.26s    min=50.55ms  med=2s       max=2.02s   p(90)=2.01s   p(95)=2.01s  
+    http_req_failed................: 1.94%   49 out of 2519
+      { name:add_to_cart }.........: 0.00%   0 out of 34
+      { name:auth_login }..........: 0.00%   0 out of 74
+      { name:checkout }............: 85.29%  29 out of 34
+      { name:list_orders }.........: 37.50%  15 out of 40
+      { name:list_products }.......: 0.00%   0 out of 1166
+      { name:search_products }.....: 0.00%   0 out of 1131
+    http_reqs......................: 2519    53.135785/s
+
+    EXECUTION
+    dropped_iterations.............: 293     6.180542/s
+    iteration_duration.............: avg=2.39s    min=104.64ms med=2.8s     max=14.1s   p(90)=4.51s   p(95)=4.52s  
+    iterations.....................: 1205    25.418269/s
+    vus............................: 1       min=0          max=165
+    vus_max........................: 165     min=45         max=165
+
+    NETWORK
+    data_received..................: 9.0 MB  189 kB/s
+    data_sent......................: 260 kB  5.5 kB/s
+

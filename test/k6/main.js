@@ -59,25 +59,32 @@ export const options = {
   },
 
   thresholds: {
-    // SLO geral do projeto: até 400ms de latência.
-    http_req_duration: [`p(95)<${SLO_MS}`],
-    http_req_failed: ['rate<0.05'],
+    // SLO definido no enunciado, valendo para TODOS os endpoints:
+    // - latência/duração média (avg) de até 400ms
+    // - até 1% de erros da aplicação
+    http_req_duration: [`avg<${SLO_MS}`],
+    http_req_failed: ['rate<0.01'],
 
-    // Thresholds por cenário/endpoint. O k6 tagueia cada métrica com o
-    // nome do cenário automaticamente (tag "scenario"), e nossos helpers
-    // tagueiam cada chamada com o nome do endpoint (tag "name").
-    'http_req_duration{scenario:compra_modelo_fechado}': [`p(95)<${SLO_MS}`],
-
-    // Estes dois abaixo são esperados FALHAR quando o throughput sobe,
-    // porque "products" e "search" têm degradação proposital na API.
-    // É assim que evidenciamos, nos resultados, quais endpoints são os
-    // problemáticos (ver seção "Bônus" do README).
-    'http_req_duration{name:list_products}': [`p(95)<${SLO_MS}`],
-    'http_req_duration{name:search_products}': [`p(95)<${SLO_MS}`],
+    // Thresholds por endpoint (tag "name", definida em helpers/api.js).
+    // Quando o SLO é violado, o resumo do k6 marca com ✗ exatamente o
+    // endpoint problemático. É assim que evidenciamos os endpoints com
+    // degradação (ver seção "Bônus" do README e docs/EVIDENCIAS.md).
+    'http_req_duration{name:auth_login}': [`avg<${SLO_MS}`],
+    'http_req_failed{name:auth_login}': ['rate<0.01'],
+    'http_req_duration{name:list_products}': [`avg<${SLO_MS}`],
+    'http_req_failed{name:list_products}': ['rate<0.01'],
+    'http_req_duration{name:search_products}': [`avg<${SLO_MS}`],
+    'http_req_failed{name:search_products}': ['rate<0.01'],
+    'http_req_duration{name:add_to_cart}': [`avg<${SLO_MS}`],
+    'http_req_failed{name:add_to_cart}': ['rate<0.01'],
+    'http_req_duration{name:checkout}': [`avg<${SLO_MS}`],
+    'http_req_failed{name:checkout}': ['rate<0.01'],
+    'http_req_duration{name:list_orders}': [`avg<${SLO_MS}`],
+    'http_req_failed{name:list_orders}': ['rate<0.01'],
 
     // Métricas customizadas.
-    checkout_duration: ['p(95)<2000'],
-    login_success_rate: ['rate>0.95'],
+    checkout_duration: [`avg<${SLO_MS}`],
+    login_success_rate: ['rate>0.99'],
   },
 };
 
